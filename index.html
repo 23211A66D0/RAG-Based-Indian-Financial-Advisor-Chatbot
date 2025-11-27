@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Advisor</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="AI-powered financial advisor specialized for Indian context with voice chat, portfolio visualization, and health scoring">
+    <meta name="theme-color" content="#5a67d8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FinAdviser AI">
+    
+    <!-- PWA Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiM1YTY3ZDgiLz4KPHN2ZyB4PSIxMiIgeT0iMTIiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KPHN0cm9rZSBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyIDJMMTMuMDkgOC4yNkwyMCA5TDEzLjA5IDE1Ljc0TDEyIDIyTDEwLjkxIDE1Ljc0TDQgOUwxMC45MSA4LjI2TDEyIDJ6Ii8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4KPC9zdmc+">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iNDgiIGZpbGw9IiM1YTY3ZDgiLz4KPHN2ZyB4PSI0OCIgeT0iNDgiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KPHN0cm9rZSBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyIDJMMTMuMDkgOC4yNkwyMCA5TDEzLjA5IDE1Ljc0TDEyIDIyTDEwLjkxIDE1Ljc0TDQgOUwxMC45MSA4LjI2TDEyIDJ6Ii8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4KPC9zdmc+">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- External Resources -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 600px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: #5a67d8;
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f7f8fa;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .message.user {
+            justify-content: flex-end;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        
+        .message.user .message-content {
+            background: #5a67d8;
+            color: white;
+        }
+        
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+        
+        #user-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #user-input:focus {
+            border-color: #5a67d8;
+        }
+        
+        #send-button {
+            padding: 12px 24px;
+            background: #5a67d8;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        #send-button:hover {
+            background: #4c51bf;
+        }
+        
+        #send-button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+        
+        .typing-indicator {
+            display: none;
+            padding: 10px;
+            color: #718096;
+            font-style: italic;
+        }
+        
+        .typing-indicator.show {
+            display: block;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            color: #718096;
+            padding: 20px;
+            font-size: 14px;
+        }
+        
+        /* Scrollbar styling */
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 3px;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+        
+        /* Voice Button Styles */
+        .voice-btn {
+            padding: 12px;
+            background: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+        
+        .voice-btn:hover {
+            background: #c53030;
+            transform: scale(1.1);
+        }
+        
+        .voice-btn.recording {
+            background: #48bb78;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .feature-btn {
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            margin-right: 5px;
+        }
+        
+        .feature-btn:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #667eea 100%);
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Financial Advisor</h1>
+            <p>Get personalized financial advice </p>
+        </div>
+        
+        <div class="chat-container" id="chat-container">
+            <div class="welcome-message">
+                <p>👋 Welcome! I'm your personal financial advisor.</p>
+                <p>Ask me anything about investments, taxes, loans, or financial planning!</p>
+                <br>
+                <p><strong>Try asking:</strong></p>
+                <p>• "How much SIP for 50 lakhs in 10 years?"</p>
+                <p>• "Calculate tax on 8 lakh salary"</p>
+                <p>• "Best investment options for beginners"</p>
+                <p>• "Show my portfolio dashboard" 📊</p>
+                <p>• "Check my financial health score" 💚</p>
+                <p>• "Open smart investment tracker" 🎯</p>
+                <p>• "Show blockchain goal tracker" ⛓️</p>
+                <p>• "Launch AI financial assistant" 🤖</p>
+            </div>
+        </div>
+        
+        <div class="typing-indicator" id="typing-indicator">
+            Financial Advisor is typing...
+        </div>
+        
+        <div class="input-container">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="user-input" 
+                    placeholder="Type your financial question here..."
+                    autocomplete="off"
+                >
+                <button id="voice-button" class="voice-btn" title="Voice Chat">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button onclick="investmentTracker.showTracker()" class="feature-btn" title="Smart Tracker">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+                <button onclick="blockchainTracker.showTracker()" class="feature-btn" title="Blockchain Goals">
+                    <i class="fas fa-link"></i>
+                </button>
+                <button onclick="aiAssistant.showAssistant()" class="feature-btn" title="AI Assistant">
+                    <i class="fas fa-robot"></i>
+                </button>
+                <button id="send-button">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const chatContainer = document.getElementById('chat-container');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        const typingIndicator = document.getElementById('typing-indicator');
+        
+        // Send message function
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+            
+            // Clear welcome message if it exists
+            const welcomeMsg = document.querySelector('.welcome-message');
+            if (welcomeMsg) welcomeMsg.remove();
+            
+            // Add user message to chat
+            addMessage(message, 'user');
+            
+            // Clear input and disable send button
+            userInput.value = '';
+            sendButton.disabled = true;
+            
+            // Show typing indicator
+            typingIndicator.classList.add('show');
+            
+            try {
+                // Send to backend
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+                
+                const data = await response.json();
+                
+                // Hide typing indicator
+                typingIndicator.classList.remove('show');
+                
+                    // Add bot response
+                if (data.status === 'success') {
+                    addMessage(data.message, 'bot');
+                    
+                    // Check for special feature triggers
+                    checkFeatureTriggers(message.toLowerCase(), data.message);
+                } else {
+                    addMessage('Sorry, I encountered an error. Please try again.', 'bot');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                typingIndicator.classList.remove('show');
+                addMessage('Sorry, I could not connect to the server. Please try again.', 'bot');
+            }
+            
+            // Re-enable send button
+            sendButton.disabled = false;
+            userInput.focus();
+        }
+        
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender);
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.classList.add('message-content');
+            
+            // Convert markdown-like formatting to HTML
+            let formattedText = text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+            
+            contentDiv.innerHTML = formattedText;
+            messageDiv.appendChild(contentDiv);
+            
+            chatContainer.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        // Event listeners
+        sendButton.addEventListener('click', sendMessage);
+        
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        
+        // Focus on input when page loads
+        userInput.focus();
+        
+        // Voice Chat Functionality
+        const voiceButton = document.getElementById('voice-button');
+        let isRecording = false;
+        let recognition;
+        let speechSynthesis = window.speechSynthesis;
+        
+        // Check for browser support
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-IN'; // Indian English
+            
+            recognition.onstart = function() {
+                isRecording = true;
+                voiceButton.classList.add('recording');
+                voiceButton.innerHTML = '<i class="fas fa-stop"></i>';
+                userInput.placeholder = '🎤 Listening...';
+            };
+            
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                userInput.value = transcript;
+                sendMessage();
+            };
+            
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                resetVoiceButton();
+            };
+            
+            recognition.onend = function() {
+                resetVoiceButton();
+            };
+        } else {
+            voiceButton.style.display = 'none';
+            console.log('Speech recognition not supported');
+        }
+        
+        function resetVoiceButton() {
+            isRecording = false;
+            voiceButton.classList.remove('recording');
+            voiceButton.innerHTML = '<i class="fas fa-microphone"></i>';
+            userInput.placeholder = 'Type your financial question here...';
+        }
+        
+        voiceButton.addEventListener('click', function() {
+            if (isRecording) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        });
+        
+        // Text-to-Speech for bot responses
+        function speakResponse(text) {
+            if (speechSynthesis) {
+                // Clean text for speech (remove markdown and special characters)
+                const cleanText = text.replace(/[*#]/g, '').replace(/₹/g, 'Rupees ');
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = 'en-IN';
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+        
+        // Auto-speak bot responses (optional - can be toggled)
+        let autoSpeak = false;
+        
+        // Modified addMessage function to include speech
+        const originalAddMessage = addMessage;
+        addMessage = function(text, sender) {
+            originalAddMessage(text, sender);
+            if (sender === 'bot' && autoSpeak) {
+                setTimeout(() => speakResponse(text), 500);
+            }
+        };
+        
+        // Feature trigger detection
+        function checkFeatureTriggers(userMessage, botResponse) {
+            // Smart Investment Tracker triggers
+            if (userMessage.includes('investment tracker') || userMessage.includes('track investments') || 
+                userMessage.includes('portfolio analytics') || userMessage.includes('investment analysis')) {
+                setTimeout(() => {
+                    addMessage('🎯 I\'ll open the Smart Investment Tracker for you with AI-powered analytics!', 'bot');
+                    setTimeout(() => investmentTracker.showTracker(), 1000);
+                }, 1000);
+            }
+            
+            // Blockchain Goal Tracker triggers
+            if (userMessage.includes('blockchain goal') || userMessage.includes('goal tracker') || 
+                userMessage.includes('track goals') || userMessage.includes('milestone tracker')) {
+                setTimeout(() => {
+                    addMessage('⛓️ Let me open your Blockchain Goal Tracker with gamified rewards!', 'bot');
+                    setTimeout(() => blockchainTracker.showTracker(), 1000);
+                }, 1000);
+            }
+            
+            // AI Assistant triggers
+            if (userMessage.includes('ai assistant') || userMessage.includes('personality analysis') || 
+                userMessage.includes('emotional spending') || userMessage.includes('financial coaching')) {
+                setTimeout(() => {
+                    addMessage('🤖 Launching your personalized AI Financial Assistant with advanced NLP capabilities!', 'bot');
+                    setTimeout(() => aiAssistant.showAssistant(), 1000);
+                }, 1000);
+            }
+            
+            // Portfolio Dashboard triggers
+            if (userMessage.includes('portfolio dashboard') || userMessage.includes('show portfolio')) {
+                setTimeout(() => {
+                    const investmentData = { sip: { monthly_amount: 10000, expected_returns: 12 } };
+                    portfolioViz.updatePortfolio(investmentData);
+                    portfolioViz.showDashboard(investmentData);
+                }, 1000);
+            }
+            
+            // Financial Health Score triggers
+            if (userMessage.includes('health score') || userMessage.includes('financial health')) {
+                setTimeout(() => {
+                    const sampleData = healthScorer.generateSampleData();
+                    healthScorer.showHealthDashboard(sampleData);
+                }, 1000);
+            }
+        }
+    </script>
+    
+    <!-- Portfolio Visualizer -->
+    <script src="portfolio_visualizer.js"></script>
+    
+    <!-- Financial Health Score System -->
+    <script src="financial_health_score.js"></script>
+    
+    <!-- Smart Investment Tracker -->
+    <script src="smart_investment_tracker.js"></script>
+    
+    <!-- Blockchain Goal Tracker -->
+    <script src="blockchain_goal_tracker.js"></script>
+    
+    <!-- AI Financial Assistant -->
+    <script src="ai_financial_assistant.js"></script>
+</body>
+</html>
